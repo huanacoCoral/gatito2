@@ -1,7 +1,6 @@
 //chat
-import { inject, Injectable } from '@angular/core';
+import { inject } from '@angular/core';
 import {
-  HttpHandler,
   HttpHandlerFn,
   HttpInterceptorFn,
   HttpRequest,
@@ -16,7 +15,7 @@ import { AuthStateService } from '../data-access/auth-state.service';
     //console.log("🔍 INTERCEPTOR - URL:", req.url);
     //const authService = inject(AuthStateService);
     //const token =authService.getSession;
-  const token = localStorage.getItem('session');
+  const token = inject(AuthStateService).getSession()?.access_token;
   //console.log("🔐 Token encontrado:", !!token);
 
   if (token) {
@@ -29,4 +28,4 @@ import { AuthStateService } from '../data-access/auth-state.service';
 
   return next(req);
 
-}
+};

@@ -1,11 +1,11 @@
-import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import {MatButtonModule} from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { AuthService } from '../service-auth/auth.service';
 import Swal from 'sweetalert2';
 
@@ -18,7 +18,6 @@ import Swal from 'sweetalert2';
     MatButtonModule,
     MatIconModule,
     FormsModule,
-    RouterLink,
     ReactiveFormsModule ],
   templateUrl: './log-in.component.html',
   styles: ``,
@@ -36,25 +35,21 @@ export default class LogInComponent {
     contrasena: ['', Validators.required]
   });
   onSubmit() {
-    console.log('Formulario enviado:', this.usuario, this.contrasena);
     // Aquí iría la lógica para enviar los datos a tu backend
     //alert(`Iniciando sesión como: ${this.usuario}`);
   }
   
 
   iniciarSesion(){
-    console.log("estamos eentrando a consultar ");
     
     if(this.signUpFormGroup.invalid)return;
      const data={
       "email":this.signUpFormGroup.value.usuario,
       "password":this.signUpFormGroup.value.contrasena
     }
-    console.log("tenemos ", data);
     
     this.http.inicioSesion(data).subscribe({
-      next: (res: any) => {
-        console.log("te mando al dashboar con esto respuesta (log-in): ", res);
+      next: () => {
         this._router.navigateByUrl('/dashboard');
       },
       error: (error) => {

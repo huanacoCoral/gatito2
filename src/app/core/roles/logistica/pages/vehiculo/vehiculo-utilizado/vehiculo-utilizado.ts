@@ -6,7 +6,7 @@ import { MatInputModule } from '@angular/material/input';
 import { FormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { logisticaService } from '../../../services/logistica.service';
-import { CommonModule, NgClass } from '@angular/common';
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-vehiculo-utilizado',
   imports: [ReactiveFormsModule,
@@ -14,7 +14,6 @@ import { CommonModule, NgClass } from '@angular/common';
     MatInputModule,
     MatIconModule,
   FormsModule,
-NgClass,
 CommonModule ],
   templateUrl: './vehiculo-utilizado.html',
   styleUrl: './vehiculo-utilizado.css',

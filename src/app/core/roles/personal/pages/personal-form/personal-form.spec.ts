@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PersonalForm } from './personal-form';
+import PersonalForm from './personal-form';
 
 describe('PersonalForm', () => {
   let component: PersonalForm;

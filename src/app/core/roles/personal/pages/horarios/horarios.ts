@@ -8,7 +8,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatNativeDateModule, MatOptionModule, provideNativeDateAdapter } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CommonModule, JsonPipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
@@ -26,7 +26,7 @@ import { MatIconModule } from '@angular/material/icon';
     MatOptionModule,
     MatDatepickerModule,
   FormsModule,
-JsonPipe, ReactiveFormsModule,
+ReactiveFormsModule,
 CommonModule,
 
     MatAutocompleteModule,

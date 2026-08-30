@@ -1,8 +1,8 @@
 import { HttpClient } from "@angular/common/http";
-import { inject, Inject, Injectable } from "@angular/core";
+import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { tap } from 'rxjs/operators';
-import { environment } from "../../../../environments/environment.development";
+import { environment } from '../../../../environments/environment';
 import { StorageService } from "../../../shared/data-access/storage.service";
 //import { StorageService } from "../../shared/data-access/storage.service";
 
@@ -22,8 +22,8 @@ export class AuthService {
             
             const body = typeof res === 'string' ? JSON.parse(res) : res;
             this._storage.set('session',  { access_token: body.access_token })
-            this._storage.set('rol',res.rol)
-            this._storage.set('usuario',res.id_voluntario)
+            this._storage.set('rol',body.rol)
+            this._storage.set('usuario',body.id_voluntario)
             
             }
             

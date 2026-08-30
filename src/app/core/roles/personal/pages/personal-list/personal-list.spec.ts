@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PersonalList } from './personal-list';
+import PersonalList from './personal-list';
 
 describe('PersonalList', () => {
   let component: PersonalList;

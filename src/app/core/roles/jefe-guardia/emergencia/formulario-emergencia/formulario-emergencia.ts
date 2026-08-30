@@ -8,7 +8,6 @@ import { jefeGuardiaService } from '../../server/jefeGuadia.service';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatIconModule } from '@angular/material/icon';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { JsonPipe } from '@angular/common';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 @Component({
   selector: 'app-formulario-emergencia',
@@ -19,8 +18,6 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     MatButtonModule,
     MatAutocompleteModule,
   MatIconModule,
-    JsonPipe,
-
     MatCheckboxModule
 ],
   templateUrl: './formulario-emergencia.html',
@@ -478,6 +475,9 @@ this.http.listarMaquinista().subscribe({
 }
 formatearFecha(fechaIso: string | Date): string {
   const fecha = new Date(fechaIso);
+  if (Number.isNaN(fecha.getTime())) {
+    return '';
+  }
   // toISOString() devuelve "2026-05-09T23:58:36.257Z"
   // split('T')[0] toma solo la parte antes de la T: "2026-05-09"
   return fecha.toISOString().split('T')[0];

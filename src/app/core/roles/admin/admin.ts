@@ -2,7 +2,6 @@ import { Component, inject } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatDialogContent } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatStepper, MatStepperModule } from '@angular/material/stepper';
@@ -13,7 +12,7 @@ import { MatTimepickerModule } from '@angular/material/timepicker';
 @Component({
   selector: 'app-admin',
   providers: [provideNativeDateAdapter()], 
-  imports: [MatCardModule,MatDialogContent,
+  imports: [MatCardModule,
 
     MatButtonModule,
     MatStepperModule,

@@ -3,8 +3,6 @@
    Colores: Azul (#1e3a8a), Naranja (#f97316), Rojo (#dc2626)
    ============================================================ */
 
-@import 'sweetalert2/dist/sweetalert2.min.css';
-
 /* ========== VARIABLES DE COLOR ========== */
 :root {
   --primary-blue: #1e3a8a;

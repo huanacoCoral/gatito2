@@ -1,7 +1,7 @@
 import { Component, inject, Input, ViewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatDialog, MatDialogContent } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -12,7 +12,6 @@ import { MatTableModule, MatTableDataSource } from '@angular/material/table';
 import { FomularioMaterial } from './fomulario-material/fomulario-material';
 import { FomularioProducto } from './fomulario-producto/fomulario-producto';
 import { logisticaService } from '../../services/logistica.service';
-import { JsonPipe } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatStepperModule } from '@angular/material/stepper';
 import { FormularioLote } from './formulario-lote/formulario-lote';
@@ -32,9 +31,6 @@ export interface UserData {
     //JsonPipe,
     MatFormFieldModule, MatInputModule, MatTableModule, MatSortModule, MatPaginatorModule,
 
-    MatDialogContent,
-
-    
     MatStepperModule,
     FormsModule,
     ReactiveFormsModule,

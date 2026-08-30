@@ -1,18 +1,15 @@
-import { Injectable } from "@angular/core";
+import { inject, Injectable } from "@angular/core";
 import { StorageService } from "./storage.service";
 interface Session {
     access_token: string;
-}
-interface Rol {
-    rol: string;
 }
 @Injectable({
     providedIn: 'root',
 })
 export class AuthStateService {
-    private _storageService = new StorageService();
+    private readonly _storageService = inject(StorageService);
     //salir
-    singOut() {
+    signOut() {
         this._storageService.remove('session');
     }
     //entrar
@@ -29,21 +26,23 @@ export class AuthStateService {
                 currentSession = maybeSession;
             }
             else{
-                this.singOut();
+                this.signOut();
                 //verificar si llega session pero con un codigo raro en json
             }
         }
         else{
-            this.singOut();
+            this.signOut();
         }
         
         return currentSession;
     }
-    private _isValidSession(maybeSession: unknown): boolean {
+    private _isValidSession(maybeSession: unknown): maybeSession is Session {
         return (
             typeof maybeSession === 'object' &&
             maybeSession !== null &&
-            'access_token' in maybeSession
+            'access_token' in maybeSession &&
+            typeof maybeSession.access_token === 'string' &&
+            maybeSession.access_token.length > 0
         );
     }
     //guardar  -rol 

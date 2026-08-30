@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, model, OnInit } from '@angular/core';
 import { RegistroEmergencia } from '../registro-emergencia';
-import { MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -12,7 +12,6 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
 import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
-import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-formulario',
@@ -22,8 +21,6 @@ import { AsyncPipe } from '@angular/common';
     MatButtonModule,
     MatDialogTitle,
     MatDialogContent,
-    MatDialogActions,
-    MatDialogClose,
   
     MatIconModule, 
 
@@ -35,7 +32,6 @@ import { AsyncPipe } from '@angular/common';
 
     
     MatAutocompleteModule,
-    AsyncPipe,
   ],
   templateUrl: './formulario.html',
   styleUrl: './formulario.css',
