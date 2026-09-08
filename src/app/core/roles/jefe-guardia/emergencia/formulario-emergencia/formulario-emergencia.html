@@ -168,13 +168,15 @@
 
 </table>
 }
-  </div>
-
-  
+  </div> 
 </form>
 
 <div class="actions">
-    <button mat-flat-button color="primary" type="button" [disabled]="form.invalid || (form.value.opcioneleccionarVehiculo && (this.agregarVehiculos.length===0) )"(click)="guardarEmergencia()">
+    <button 
+    mat-flat-button color="primary" type="button" [disabled]="form.invalid || (form.value.opcioneleccionarVehiculo && (this.agregarVehiculos.length===0) )"(click)="guardarEmergencia()" >
       Guardar Emergencia
+    </button>
+    <button mat-flat-button color="primary" type="button" (click)="cancelarEmergencia()" >
+      Cancelar
     </button>
   </div>

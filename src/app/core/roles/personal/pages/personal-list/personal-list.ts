@@ -37,15 +37,15 @@ export interface PeriodicElement {
     MatStepperModule,
     FormsModule,
     ReactiveFormsModule,
- MatSortModule, MatPaginatorModule
+    MatSortModule, MatPaginatorModule
   ],
   templateUrl: './personal-list.html',
   styleUrl: './personal-list.css',
 })
-export default class PersonalList implements OnInit,AfterViewInit {
-   @Input() tipoRol: string = ''; 
+export default class PersonalList implements OnInit, AfterViewInit {
+  @Input() tipoRol: string = '';
   readonly http = inject(PersonalService)
-  tipo:string='';
+  tipo: string = '';
   displayedColumns: string[] = [
     'position',
     'nombre',
@@ -65,27 +65,30 @@ export default class PersonalList implements OnInit,AfterViewInit {
     //'telefono_emergencia'
     'opciones'
   ];
-  todoPersonal:any;
+  todoPersonal: any;
   dataSource = new MatTableDataSource<any>([]);;
   readonly _http = inject(PersonalService);
+
+  //------------------------------
+  //------------------------------
   ngOnInit() {
     console.log('Tipo recibido:', this.tipoRol);
-    if(this.tipoRol){
-      this.tipoRol=this.tipoRol
-    }else{
+    if (this.tipoRol) {
+      this.tipoRol = this.tipoRol
+    } else {
 
-      this.tipoRol='personal'
+      this.tipoRol = 'personal'
     }
-    
-   this.listar();
+
+    this.listar();
     this.listarDeBaja();
   }
 
-  listar(){
-     this._http.listarTodoPersonal().subscribe({
+  listar() {
+    this._http.listarTodoPersonal().subscribe({
       next: (res: any) => {
-        this.dataSource.data=res;
-        this.todoPersonal=res;
+        this.dataSource.data = res;
+        this.todoPersonal = res;
         console.log(res, "ooooo");
 
       },
@@ -93,49 +96,54 @@ export default class PersonalList implements OnInit,AfterViewInit {
     }
     )
   }
-  listarDeBaja(){
+  listarDeBaja() {
     this.http.listarDeBaja().subscribe({
       next: (res: any) => {
         // prueba
+        console.log("----somo un estorbo--",res);
+        
         this.dataSourceDeBaja.data = res;
+        
+        console.log(res, "ooo.o..........de baja.olista baja");
+          setTimeout(() => {
         this.dataSourceDeBaja.paginator = this.paginatorDeBaja;
         this.dataSourceDeBaja.sort = this.sortDeBaja;
-        console.log(res, "ooo.o..........de baja.o");
-
+      });
       },
       error: (err) => console.error(err)
     })
+    
   }
   private _formBuilder = inject(FormBuilder);
   firstFormGroup = this._formBuilder.group({
-   
+
   });
   secondFormGroup = this._formBuilder.group({
-  
+
   });
-  
+
   //solo ver de baja
-    displayedColumnsDeBaja: string[] = ['id', 'name', 'progress', 'fruit'];
-    dataSourceDeBaja = new MatTableDataSource<any>([]);
+  displayedColumnsDeBaja: string[] = ['id', 'name', 'progress', 'fruit'];
+  dataSourceDeBaja = new MatTableDataSource<any>([]);
 
-    @ViewChild(MatPaginator) paginatorDeBaja!: MatPaginator;
-    @ViewChild(MatSort) sortDeBaja!: MatSort;
-  
-    
+  @ViewChild(MatPaginator) paginatorDeBaja!: MatPaginator;
+  @ViewChild(MatSort) sortDeBaja!: MatSort;
 
-    ngAfterViewInit() {
-      this.dataSourceDeBaja.paginator = this.paginatorDeBaja;
-      this.dataSourceDeBaja.sort = this.sortDeBaja;
+
+
+  ngAfterViewInit() {
+    this.dataSourceDeBaja.paginator = this.paginatorDeBaja;
+    this.dataSourceDeBaja.sort = this.sortDeBaja;
+  }
+
+  applyFilterDeBaja(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value;
+    this.dataSourceDeBaja.filter = filterValue.trim().toLowerCase();
+
+    if (this.dataSourceDeBaja.paginator) {
+      this.dataSourceDeBaja.paginator.firstPage();
     }
-
-    applyFilterDeBaja(event: Event) {
-      const filterValue = (event.target as HTMLInputElement).value;
-      this.dataSourceDeBaja.filter = filterValue.trim().toLowerCase();
-
-      if (this.dataSourceDeBaja.paginator) {
-        this.dataSourceDeBaja.paginator.firstPage();
-      }
-    }
+  }
 
 
   //
@@ -154,14 +162,14 @@ export default class PersonalList implements OnInit,AfterViewInit {
 
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed');
-      Swal.fire({
+      /*Swal.fire({
       title: 'Creacion de voluntario',
       text: 'Creacion correcta',
       icon: 'success',
       confirmButtonText: 'Aceptar'
-    });
-    this.listar();
-      
+    });*/
+      this.listar();
+
     });
 
   }
@@ -191,9 +199,9 @@ export default class PersonalList implements OnInit,AfterViewInit {
     });
   }
   eliminar(row: any) {
-    const envioDato={
+    const envioDato = {
       ...row,
-      id_modificacion:Number( localStorage.getItem('usuario'))
+      id_modificacion: Number(localStorage.getItem('usuario'))
     }
     console.log("eliminar---row", envioDato);
     this.http.eliminar(envioDato).subscribe({
@@ -216,15 +224,15 @@ export default class PersonalList implements OnInit,AfterViewInit {
     })
     Swal.fire({
       title: 'Actualizacion correcta',
-      text: 'Se dio de baja al voluntario'+row.nombre+ row.apellido_paterno,
+      text: 'Se dio de baja al voluntario' + row.nombre + row.apellido_paterno,
       icon: 'success',
       confirmButtonText: 'Aceptar'
     });
   }
-  activar(row:any){
-    const envioDato={
+  activar(row: any) {
+    const envioDato = {
       ...row,
-      id_modificacion:Number( localStorage.getItem('usuario'))
+      id_modificacion: Number(localStorage.getItem('usuario'))
     }
     console.log("eliminar---row", envioDato);
     this.http.activar(envioDato).subscribe({
@@ -247,159 +255,159 @@ export default class PersonalList implements OnInit,AfterViewInit {
     })
     Swal.fire({
       title: 'Actualizacion correcta',
-      text: 'Se activo al voluntario'+row.nombre+ row.apellido_paterno,
+      text: 'Se activo al voluntario' + row.nombre + row.apellido_paterno,
       icon: 'success',
       confirmButtonText: 'Aceptar'
     });
   }
-maquinista(row:any){
-  Swal.fire({
-    title: 'Datos del Maquinista',
-    html: `
+  maquinista(row: any) {
+    Swal.fire({
+      title: 'Datos del Maquinista',
+      html: `
       <input id="licencia" class="swal2-input" placeholder="Tipo de Licencia">
       <input id="fecha" type="date" class="swal2-input" placeholder="Fecha de asignación">
     `,
-    focusConfirm: false,
-    showCancelButton: true,
-    confirmButtonText: 'Guardar',
-    preConfirm: () => {
-      const licencia = (document.getElementById('licencia') as HTMLInputElement).value;
-      const fecha = (document.getElementById('fecha') as HTMLInputElement).value;
-      const datos={
+      focusConfirm: false,
+      showCancelButton: true,
+      confirmButtonText: 'Guardar',
+      preConfirm: () => {
+        const licencia = (document.getElementById('licencia') as HTMLInputElement).value;
+        const fecha = (document.getElementById('fecha') as HTMLInputElement).value;
+        const datos = {
           "id_voluntario": row.id_voluntario,
-        "tipoLicencia": licencia,
-        "fecha": fecha,
-        "id_modificacion":Number(localStorage.getItem('usuario'))
+          "tipoLicencia": licencia,
+          "fecha": fecha,
+          "id_modificacion": Number(localStorage.getItem('usuario'))
         }
-        console.log(datos,"-----");
+        console.log(datos, "-----");
         this._http.crearMaquinista(datos).subscribe({
-          next:(value)=> {
+          next: (value) => {
             this.listar();
           },
         })
-      if (!licencia || !fecha) {
-        Swal.showValidationMessage('Por favor llena ambos campos');
+        if (!licencia || !fecha) {
+          Swal.showValidationMessage('Por favor llena ambos campos');
+        }
+        return { licencia, fecha };
       }
-      return { licencia, fecha };
-    }
-  }).then((result) => {
-    if (result.isConfirmed) {
-      console.log('Datos capturados:', result.value);
-    }
-  });
-  
-
-}
-editarMaquinista(row:any) {
+    }).then((result) => {
+      if (result.isConfirmed) {
+        console.log('Datos capturados:', result.value);
+      }
+    });
 
 
-   Swal.fire({
-    title: 'Datos del Maquinista',
-    html: `
+  }
+  editarMaquinista(row: any) {
+
+
+    Swal.fire({
+      title: 'Datos del Maquinista',
+      html: `
       <input id="licencia" class="swal2-input" placeholder="Tipo de Licencia">
       <input id="fecha" type="date" class="swal2-input" placeholder="Fecha de asignación">
     `,
-    focusConfirm: false,
-    showCancelButton: true,
-    confirmButtonText: 'Guardar',
-    preConfirm: () => {
-      const licencia = (document.getElementById('licencia') as HTMLInputElement).value;
-      const fecha = (document.getElementById('fecha') as HTMLInputElement).value;
-     const datos = {
-       // id_voluntario: row.id_voluntario,
-        tipoLicencia: licencia,
-        fecha: fecha, // '2023-10-25'
-        id_modificacion: Number(localStorage.getItem('usuario')) 
-          };
-        
-        console.log(datos,"-----");
-        
-        this._http.editarMaquinista(row.id_voluntario,datos).subscribe({
-          next:(value)=> {
+      focusConfirm: false,
+      showCancelButton: true,
+      confirmButtonText: 'Guardar',
+      preConfirm: () => {
+        const licencia = (document.getElementById('licencia') as HTMLInputElement).value;
+        const fecha = (document.getElementById('fecha') as HTMLInputElement).value;
+        const datos = {
+          // id_voluntario: row.id_voluntario,
+          tipoLicencia: licencia,
+          fecha: fecha, // '2023-10-25'
+          id_modificacion: Number(localStorage.getItem('usuario'))
+        };
+
+        console.log(datos, "-----");
+
+        this._http.editarMaquinista(row.id_voluntario, datos).subscribe({
+          next: (value) => {
             this.listar();
           },
         })
-      if (!licencia || !fecha) {
-        Swal.showValidationMessage('Por favor llena ambos campos');
+        if (!licencia || !fecha) {
+          Swal.showValidationMessage('Por favor llena ambos campos');
+        }
+        return { licencia, fecha };
       }
-      return { licencia, fecha };
-    }
-  }).then((result) => {
-    if (result.isConfirmed) {
-      console.log('Datos capturados:', result.value);
-      // Aquí llamas a tu servicio para guardar en la base de datos
-    }
-  });
-  console.log(row,"---------");
-  
-    }
-    bajaMaquinista(row:any){
-      
-       this.http.bajaMaquinista( row.id_voluntario,{id_modificacion:  Number(localStorage.getItem('usuario')) }).subscribe({
-        next:(value)=> {
-          console.log(value);
-          this.listar();
-        },
-        error(err) {
-          console.error("error al dar de baja",err);
-          
-        },
-       })
-    }
-    maquinistaVolverActivar(row:any){
-      
-   Swal.fire({
-    title: 'Datos del Maquinista',
-    html: `
+    }).then((result) => {
+      if (result.isConfirmed) {
+        console.log('Datos capturados:', result.value);
+        // Aquí llamas a tu servicio para guardar en la base de datos
+      }
+    });
+    console.log(row, "---------");
+
+  }
+  bajaMaquinista(row: any) {
+
+    this.http.bajaMaquinista(row.id_voluntario, { id_modificacion: Number(localStorage.getItem('usuario')) }).subscribe({
+      next: (value) => {
+        console.log(value);
+        this.listar();
+      },
+      error(err) {
+        console.error("error al dar de baja", err);
+
+      },
+    })
+  }
+  maquinistaVolverActivar(row: any) {
+
+    Swal.fire({
+      title: 'Datos del Maquinista',
+      html: `
       <input id="licencia" class="swal2-input" placeholder="Tipo de Licencia">
       <input id="fecha" type="date" class="swal2-input" placeholder="Fecha de asignación">
     `,
-    focusConfirm: false,
-    showCancelButton: true,
-    confirmButtonText: 'Guardar',
-    preConfirm: () => {
-      const licencia = (document.getElementById('licencia') as HTMLInputElement).value;
-      const fecha = (document.getElementById('fecha') as HTMLInputElement).value;
-     const datos = {
-       // id_voluntario: row.id_voluntario,
-        tipoLicencia: licencia,
-        fecha: fecha, // '2023-10-25'
-        id_modificacion: Number(localStorage.getItem('usuario')) 
-          };
-        
-        console.log(datos,"-----");
-        
-        this._http.maquinistaVolverActivar(row.id_voluntario,datos).subscribe({
-          next:(value)=> {
+      focusConfirm: false,
+      showCancelButton: true,
+      confirmButtonText: 'Guardar',
+      preConfirm: () => {
+        const licencia = (document.getElementById('licencia') as HTMLInputElement).value;
+        const fecha = (document.getElementById('fecha') as HTMLInputElement).value;
+        const datos = {
+          // id_voluntario: row.id_voluntario,
+          tipoLicencia: licencia,
+          fecha: fecha, // '2023-10-25'
+          id_modificacion: Number(localStorage.getItem('usuario'))
+        };
+
+        console.log(datos, "-----");
+
+        this._http.maquinistaVolverActivar(row.id_voluntario, datos).subscribe({
+          next: (value) => {
             this.listar();
           },
         })
-      if (!licencia || !fecha) {
-        Swal.showValidationMessage('Por favor llena ambos campos');
+        if (!licencia || !fecha) {
+          Swal.showValidationMessage('Por favor llena ambos campos');
+        }
+        return { licencia, fecha };
       }
-      return { licencia, fecha };
-    }
-  }).then((result) => {
-    if (result.isConfirmed) {
-      console.log('Datos capturados:', result.value);
-      // Aquí llamas a tu servicio para guardar en la base de datos
-    }
-  });
-  
-    }
-    popupWin:any;
+    }).then((result) => {
+      if (result.isConfirmed) {
+        console.log('Datos capturados:', result.value);
+        // Aquí llamas a tu servicio para guardar en la base de datos
+      }
+    });
+
+  }
+  popupWin: any;
   imprimir() {
-    console.log("----",this.todoPersonal);
-    const voluntarios=this.todoPersonal
-  this.popupWin = window.open(
-    '',
-    '_blank',
-    'top=0,left=0,height=100%,width=auto'
-  );
+    console.log("----", this.todoPersonal);
+    const voluntarios = this.todoPersonal
+    this.popupWin = window.open(
+      '',
+      '_blank',
+      'top=0,left=0,height=100%,width=auto'
+    );
 
-  const fecha = new Date().toLocaleDateString();
+    const fecha = new Date().toLocaleDateString();
 
-  let html = `
+    let html = `
   <html>
 
   <head>
@@ -507,19 +515,19 @@ editarMaquinista(row:any) {
     </button>
   </div>
   `;
-  voluntarios.forEach((v:any)=>{
+    voluntarios.forEach((v: any) => {
 
-  const roles = v.rolesTrayecto
-    ?.map((r:any)=>`<span class="badge">${r.rol.nombre}</span>`)
-    .join('');
+      const roles = v.rolesTrayecto
+        ?.map((r: any) => `<span class="badge">${r.rol.nombre}</span>`)
+        .join('');
 
-  const cargos = v.cargosTrayecto
-    ?.map((c:any)=>`<span class="badge">${c.cargo.nombre}</span>`)
-    .join('');
+      const cargos = v.cargosTrayecto
+        ?.map((c: any) => `<span class="badge">${c.cargo.nombre}</span>`)
+        .join('');
 
-  const turnos = v.turnosTrayecto
-    ?.map((t:any)=>
-      `
+      const turnos = v.turnosTrayecto
+        ?.map((t: any) =>
+          `
       <tr>
         <td>${t.turno.nombre}</td>
         <td>${t.dia}</td>
@@ -527,9 +535,9 @@ editarMaquinista(row:any) {
         <td>${new Date(t.fechaFin).toLocaleDateString()}</td>
       </tr>
       `
-    ).join('');
+        ).join('');
 
-  html += `
+      html += `
 
   <div class="card">
 
@@ -600,8 +608,8 @@ editarMaquinista(row:any) {
 
   </div>
   `;
-});
-html += `
+    });
+    html += `
   <div class="footer">
     Sistema de Gestión de Bomberos Voluntarios
   </div>
@@ -610,8 +618,35 @@ html += `
   </html>
 `;
 
-this.popupWin.document.open();
-this.popupWin.document.write(html);
-this.popupWin.document.close();
+    this.popupWin.document.open();
+    this.popupWin.document.write(html);
+    this.popupWin.document.close();
   }
+  inactivar(elemet: any) {
+    console.log("----12----", elemet);
+
+    const dato = {
+      id_voluntario: elemet.id_voluntario,
+      id_modificacion: Number(localStorage.getItem('usuario')),
+    }
+    this.http.inactivar(dato).subscribe({
+      next(value) {
+        console.log("se inactivo ");
+
+      },
+    })
+
   }
+  eliminarLogico(element: any) {
+    const dato = {
+      id_voluntario: element.id_voluntario,
+      id_modificacion: Number(localStorage.getItem('usuario')),
+    }
+    this.http.eliminarLogico(dato).subscribe({
+      next(value) {
+        console.log("se inactivo ");
+
+      },
+    })
+  }
+}

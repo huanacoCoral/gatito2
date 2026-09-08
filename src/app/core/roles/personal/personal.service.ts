@@ -49,8 +49,20 @@ export class PersonalService {
       
     }))
    }
-   eliminar(data:any):Observable<any>{
+   eliminar(data:any):Observable<any>{//da de baja
     return this._http.post(this.API_URL+'/personal/eliminar ',data).pipe(tap((res:any)=>{
+      console.log("respuesta de creacio nde personal",res);
+      
+    }))
+   }
+   inactivar(data:any):Observable<any>{
+    return this._http.post(this.API_URL+'/personal/inactivar ',data).pipe(tap((res:any)=>{
+      console.log("respuesta de creacio nde personal",res);
+      
+    }))
+   }
+   eliminarLogico(data:any):Observable<any>{
+    return this._http.post(this.API_URL+'/personal/eliminarLogico ',data).pipe(tap((res:any)=>{
       console.log("respuesta de creacio nde personal",res);
       
     }))

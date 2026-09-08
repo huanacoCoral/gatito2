@@ -8,7 +8,7 @@ export class MenuService {
   private menuPorRol: any = {
     PERSONAL: [
       { label: 'VERIFICAR PERSONAL', route: '/rol/personal' },
-      { label: 'Asignar horarios', route: '/rol/personal/horarios' }
+      { label: 'Asignar horarios', route: '/rol/personal/horarios' },
     ],
     LOGISTICA: [
       { label: 'Personal', route: '/rol/logistica/personal' },
@@ -30,7 +30,10 @@ export class MenuService {
       { label: 'Verificar personal', route: '/rol/jefe-guardia/personal' },
       { label: 'Visualizar Material', route: '/rol/jefe-guardia/material' },
       { label: 'Visualizar Horarios', route: '/rol/jefe-guardia/horarios' },
-      { label: 'Emergencia', route: '/rol/jefe-guardia/emergencia' }
+      { label: 'Emergencia', route: '/rol/jefe-guardia/emergencia' },
+      { label: 'Bitacora emergencia', route: '/rol/jefe-guardia/bitacora-emergencia' },
+      { label: 'Bitacora personal', route: '/rol/jefe-guardia/bitacora-personal' },
+      { label: 'Bitacora vehiculo', route: '/rol/jefe-guardia/bitacora-vehiculo' },
       
     ],
     COMANDANTE: [

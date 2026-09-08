@@ -72,6 +72,11 @@ export default class PersonalForm implements OnInit {
     direccion: [''],
     correo_personal: ['',],
     estado: [' '],
+
+    anio_ascenso:[' '],
+    anio_aspirantado:[' '],
+    idiomas:[' '],
+    profesion:[' '],
     observaciones: ['']
   });
 
@@ -80,8 +85,8 @@ export default class PersonalForm implements OnInit {
     estado: ['A'],
     rol: [''],
     cargo: [''],
-    usuario: ['',[Validators.required]],
-    contrasena: ['',[Validators.required]]
+    usuario: ['', [Validators.required]],
+    contrasena: ['', [Validators.required]]
   });
 
   guardar() {
@@ -102,11 +107,22 @@ export default class PersonalForm implements OnInit {
         this.http.actualizar(datos).subscribe({
           next: (res: any) => {
             console.log('respuestaaaa ', res);
-
+            Swal.fire({
+              title: 'Edicición de voluntario',
+              text: 'Edicición correcta',
+              icon: 'success',
+              confirmButtonText: 'Aceptar'
+            });
           },
           error: (error: any) => {
             console.error("error al actualizar ", error);
-
+            Swal.fire({
+              title: 'Error ',
+              text: 'Nos pudo realizar este cambio',
+               icon: 'error', 
+              showConfirmButton: false,
+              timer: 3000 
+            });
           }
         })
         ///actualizar aunqu no tenga srol u otra relacion
@@ -167,8 +183,22 @@ export default class PersonalForm implements OnInit {
         this.http.crearPersonal(dataEnvio).subscribe({
           next: (res: any) => {
             console.log('respuestaaaa ', res);
-
-          }
+            Swal.fire({
+              title: 'Creacion de voluntario',
+              text: 'Creacion correcta',
+              icon: 'success',
+              confirmButtonText: 'Aceptar'
+            });
+          },
+          error(err) {
+            Swal.fire({
+              title: 'Error ',
+              text: 'Nos pudo realizar este cambio',
+               icon: 'error', 
+              showConfirmButton: false,
+              timer: 3000 
+            });
+          },
         })
       }
 
@@ -180,7 +210,7 @@ export default class PersonalForm implements OnInit {
   rol: any[] = [];
   cargo: any[] = [];
   asignarUsuarioNuevo = false;
-  seQuitoAlUsuario=false;
+  seQuitoAlUsuario = false;
   async editar() {
     console.log("nuevo----", this.data);
 
@@ -196,6 +226,10 @@ export default class PersonalForm implements OnInit {
       direccion: this.data.datos.direccion,
       correo_personal: this.data.datos.correo_personal,
       estado: this.data.datos.estado,
+      anio_ascenso: this.data.datos.anio_ascenso,
+      anio_aspirantado: this.data.datos.anio_aspirantado,
+      idiomas: this.data.datos.idiomas,
+      profesion: this.data.datos.profesion,
       observaciones: this.data.datos.observaciones,
 
     })
@@ -206,7 +240,7 @@ export default class PersonalForm implements OnInit {
     this.formularioEstadoRol.patchValue({
       rol: rolAdquirido ?? '',
       cargo: this.data.datos.cargosTrayecto[this.data.datos.cargosTrayecto.length - 1]?.cargo.id_cargo,
-      
+
     })
 
     await this.http.listarRol().subscribe({
@@ -232,10 +266,10 @@ export default class PersonalForm implements OnInit {
     if (this.data.datos.usuario) {
 
       console.log("YA TIENE USUARIO ");
-     
-      if(this.data.datos.usuario.estado!='B'){
+
+      if (this.data.datos.usuario.estado != 'B') {
         console.log("es diferentea a b entonces llenamos");
-       
+
         this.formularioEstadoRol.patchValue({
           usuario: this.data.datos.usuario?.email
         })
@@ -244,10 +278,10 @@ export default class PersonalForm implements OnInit {
       this.asignarUsuarioNuevo = true;
 
     }
-    if(this.data.datos.usuario.estado=='A'){
-        
-          this.seQuitoAlUsuario=true;
-        
+    if (this.data.datos.usuario.estado == 'A') {
+
+      this.seQuitoAlUsuario = true;
+
     }
   }
   asignarUsuario() {
@@ -262,21 +296,22 @@ export default class PersonalForm implements OnInit {
         next: (res: any) => {
           console.log('estamossssss crear usuario', res);
           Swal.fire({
-                title: 'Actualizo correctamente',
-                text: 'Se asigno un usuario al voluntario',
-                icon: 'success',
-                confirmButtonText: 'Aceptar'
-              });
-        }, error: (error: any) =>{ console.error("error al guardar rol", error)
+            title: 'Actualizo correctamente',
+            text: 'Se asigno un usuario al voluntario',
+            icon: 'success',
+            confirmButtonText: 'Aceptar'
+          });
+        }, error: (error: any) => {
+          console.error("error al guardar rol", error)
           Swal.fire({
-          title: '¡Error al asignar!',
-          text: 'No se pudo asignar el usuario al voluntario. Es probable que el usuario ya exista.',
-          icon: 'error',
-          confirmButtonText: 'Aceptar'
-        });
+            title: '¡Error al asignar!',
+            text: 'No se pudo asignar el usuario al voluntario. Es probable que el usuario ya exista.',
+            icon: 'error',
+            confirmButtonText: 'Aceptar'
+          });
         }
       }
-    )
+      )
     }
   }
   actalizarUsuario() {
@@ -290,15 +325,15 @@ export default class PersonalForm implements OnInit {
       next(value) {
         console.log("loggg", value);
         Swal.fire({
-                title: 'SE  actualizo correctamente al usuario',
-                text: 'se actualizo correctamente',
-                icon: 'success',
-                confirmButtonText: 'Aceptar'
-              });
+          title: 'SE  actualizo correctamente al usuario',
+          text: 'se actualizo correctamente',
+          icon: 'success',
+          confirmButtonText: 'Aceptar'
+        });
       },
       error(err) {
-        console.error(err,"------errror");
-        
+        console.error(err, "------errror");
+
         Swal.fire({
           title: '¡Error al actualizar!',
           text: 'No se pudo actualizar el usuario al voluntario. Es probable que el usuario ya exista.',
@@ -313,18 +348,18 @@ export default class PersonalForm implements OnInit {
       id_voluntario: this.data.datos.id_voluntario,
       id_modificacion: Number(localStorage.getItem('usuario'))
     }
-    
+
     this.http.quitarUsuario(datos).subscribe({
       next(value) {
-          Swal.fire({
-                title: 'Usuario quitado',
-                text: 'El usuario se quito correctamente',
-                icon: 'success',
-                confirmButtonText: 'Aceptar'
-              });
+        Swal.fire({
+          title: 'Usuario quitado',
+          text: 'El usuario se quito correctamente',
+          icon: 'success',
+          confirmButtonText: 'Aceptar'
+        });
       },
       error(err) {
-        console.error("errrr",err);
+        console.error("errrr", err);
         Swal.fire({
           title: '¡Error al Quitar usuario!',
           text: 'No se pudo quitar el usuario al voluntario.',

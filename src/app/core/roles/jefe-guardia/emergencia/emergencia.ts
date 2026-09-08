@@ -104,7 +104,7 @@ export class Emergencia implements OnInit {
     const nuevoMaterial=this.dialog.open(InformeEmergencia,{
           data:row,
             width: '700px',      // Ancho fijo
-            height: '90vh',     // Se ajusta al contenido 
+            height: 'auto',     // Se ajusta al contenido 
             autoFocus: false
             });
             nuevoMaterial.afterClosed().subscribe(respuesta=>{

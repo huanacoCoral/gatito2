@@ -138,18 +138,30 @@
                                     <mat-icon>person_remove</mat-icon>
                                     <span>DAR DE BAJA MAQUINISTA</span>
                                 </button>
+                               
                                 }
                                 }
 
                             </div>
                             }
                              @if(tipoRol === 'personal') {
-                            <button mat-icon-button (click)="editar(element)" matTooltip="Editar">
+                            
+                                <button mat-icon-button (click)="editar(element)" matTooltip="Editar">
                                 <mat-icon>edit</mat-icon>
                             </button>
-                            <button mat-icon-button (click)="eliminar(element)" matTooltip="Eliminar">
-                                <mat-icon>delete</mat-icon>
+                            <button mat-button color="warn" (click)="inactivar(element)">
+                                    <mat-icon>block</mat-icon>
+                                    <span>Inacitvo</span>
+                                </button>
+                            <button mat-button  (click)="eliminarLogico(element)">
+                                <mat-icon>delete_sweep</mat-icon>
+                                <span>Dar de baja </span>
+                            </button>
 
+                            <!-- Opción Eliminar permanentemente (Físico) -->
+                            <button mat-button  (click)="eliminar(element)" class="text-danger">
+                                <mat-icon color="warn">delete_forever</mat-icon>
+                                <span color="warn">Eliminar por completo</span>
                             </button>
                             }
                         </div>
@@ -183,17 +195,17 @@
 
                 <!-- Progress Column -->
                 <ng-container matColumnDef="progress">
-                    <th mat-header-cell *matHeaderCellDef mat-sort-header> Observaciones </th>
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header> Estado </th>
                     <td mat-cell *matCellDef="let row">
-                        <span class="badge" [ngClass]="row.estado === 'A' ? 'activo' : 'baja'">
-                            {{ row.estado === 'A' ? 'Activo' : 'De Baja' }}
+                        <span class="badge" [ngClass]="row.estado === 'I' ? 'status-inactivo' : 'status-baja'">
+                            {{ (row.estado === 'I' ? 'Inactivo' : 'Baja') | uppercase }}
                         </span>
                     </td>
                 </ng-container>
 
                 <!-- Name Column -->
                 <ng-container matColumnDef="name">
-                    <th mat-header-cell *matHeaderCellDef mat-sort-header> Estado </th>
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header> Observaciones </th>
                     <td mat-cell *matCellDef="let row"> {{row.observaciones}} </td>
                 </ng-container>
 

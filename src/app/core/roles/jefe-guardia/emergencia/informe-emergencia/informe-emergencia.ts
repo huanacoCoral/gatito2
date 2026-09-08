@@ -1,12 +1,13 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { jefeGuardiaService } from '../../server/jefeGuadia.service';
+import { FormularioEmergencia } from '../formulario-emergencia/formulario-emergencia';
 
 
 @Component({
@@ -25,7 +26,10 @@ import { jefeGuardiaService } from '../../server/jefeGuadia.service';
 export class InformeEmergencia implements OnInit{
   private readonly http = inject(jefeGuardiaService);
   public readonly data = inject(MAT_DIALOG_DATA);
+  private dialogRef= inject (MatDialogRef<FormularioEmergencia>)
+  
    public readonly fb = inject(FormBuilder);
+    @Input() tipo: string = 'Jefe de Guardia';
   listaEmergencias: any[] = [];
 listaVoluntarios: any[] = [];
 form = this.fb.group({
@@ -52,7 +56,7 @@ ngOnInit(): void {
     }
 }
 cancelar(){
-
+this.dialogRef.close();
 }
 guardar(){
   const dato={
@@ -61,9 +65,9 @@ guardar(){
     id_voluntario:Number(localStorage.getItem('usuario'))
   }
   this.http.crearInformeEmergenciaTermino(dato).subscribe({
-    next(value) {
+    next:(value)=> {
       console.log(value);
-      
+      this.dialogRef.close();
     },
   })
 }
@@ -77,9 +81,9 @@ actualiza(){
   console.log('---ssss',dato);
   
   this.http.actualizarInformeEmergenciaTerminor(dato).subscribe({
-    next(value) {
+    next:(value) =>{
       console.log(value);
-      
+      this.dialogRef.close();
     },
   })
 }

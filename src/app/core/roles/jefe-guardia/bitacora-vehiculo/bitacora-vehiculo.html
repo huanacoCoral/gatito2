@@ -1,0 +1,168 @@
+<form [formGroup]="form" class="flex-column">
+    <h3>Registro de BITÁCORA DE VEHÍCULO</h3>
+    <div class="row">
+        <div class="col-12 col-md-6">
+    <mat-form-field appearance="outline" class="full-width">
+
+        <mat-label>Vehículo</mat-label>
+
+        <mat-select formControlName="vehiculo" placeholder="Seleccione un vehículo...">
+            <mat-option *ngFor="let vehiculo of vehiculos" [value]="vehiculo">
+                [{{ vehiculo.id_vehiculo }}]
+                {{ vehiculo.ingreso?.nombre }}
+                - {{ vehiculo.ingreso?.marca }}
+                - {{ vehiculo.ingreso?.numeroPlaca }}
+            </mat-option>
+        </mat-select>
+    </mat-form-field>
+    </div>
+    <div class="col-6 col-md-6">
+            <button mat-flat-button color="primary" type="button" (click)="revisar()" >
+            {{estado?'revisar':'listar'}}
+            </button>
+            
+    </div>
+        <div class="col-6 col-md-6">
+        <mat-form-field appearance="outline" class="flex-1">
+            <mat-label>Hora de ingreso</mat-label>
+            <input matInput type="time" formControlName="horaIngreso">
+        </mat-form-field>
+        </div>
+        <div class="col-6 col-md-6">
+        <mat-form-field appearance="outline" class="flex-1">
+        <mat-label>Hora de salida</mat-label>
+            <input matInput type="time" formControlName="horaSalida" >
+        </mat-form-field>
+        </div>
+        <div class="col-6 col-md-12">
+        <mat-card-actions align="end">
+            <!-- Se corrigió [disabled] y se quitó el 'this' -->
+            <button  color="primary" type="button" (click)="guardar()" [disabled]="!form.valid">
+            Guardar
+            </button>
+        </mat-card-actions>
+        </div>
+        
+    </div>
+    <div>
+        <mat-form-field appearance="outline" class="full-width" [formGroup]="form">
+            <mat-label>Fecha de bitacora vehiculo</mat-label>
+            <input matInput [matDatepicker]="pickerA" formControlName="fechaBitacoraVehiculo"
+                (dateChange)="fechaBitacoraVehiculo($event)">
+            <mat-datepicker-toggle matSuffix [for]="pickerA"></mat-datepicker-toggle>
+            <mat-datepicker #pickerA></mat-datepicker>
+        </mat-form-field>
+    </div>
+    <div>
+    @if(!estado){
+         <strong>BUSQUEDA POR FECHA</strong>
+        <table mat-table [dataSource]="dataSource" class="mat-shadow-2">
+            <ng-container matColumnDef="position">
+                <th mat-header-cell *matHeaderCellDef > No.
+                </th> <td mat-cell *matCellDef="let element; let i = index" > {{ i + 1 }} </td>
+            </ng-container>
+            <ng-container matColumnDef="vehiculo">
+                <th mat-header-cell *matHeaderCellDef>
+                    Vehículo
+                </th>
+                <td mat-cell *matCellDef="let element">
+                [{{ element.d_vehiculo }}]
+                    {{ element.vehiculo?.ingreso?.nombre }}
+                </td>
+
+            </ng-container>
+            <ng-container matColumnDef="horaIngreso">
+                <th mat-header-cell *matHeaderCellDef>
+                    Hora ingreso
+                </th>
+                <td mat-cell *matCellDef="let element">
+                    {{ convertirHora(element.hora_ingreso_vehiculo ) }}
+                </td>
+            </ng-container>
+
+
+            <ng-container matColumnDef="horaSalida">
+
+                <th mat-header-cell *matHeaderCellDef>
+                    Hora salida
+                </th>
+
+                <td mat-cell *matCellDef="let element">
+                    {{ convertirHora(element.hora_salida_vehiculo) }}
+                </td>
+            </ng-container>
+
+
+            <ng-container matColumnDef="opciones">
+
+                <th mat-header-cell *matHeaderCellDef>
+                    Opciones
+                </th>
+
+                <td mat-cell *matCellDef="let element">
+                    <!--button type="button" (click)="editar(element)"> Editar
+                    </button-->
+                    <button type="button" (click)="eliminarBitacora(element)"> Eliminar
+                    </button>
+
+                </td>
+
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+            <tr mat-row *matRowDef=" let row; columns: displayedColumns; "
+            ></tr>
+        </table>
+    }
+    </div>
+
+@if(estado){
+    <strong>LISTADO DE BITACORA</strong>
+<table mat-table [dataSource]="dataSourceB" class="mat-shadow-2 mat-elevation-z2">
+
+  <!-- Columna ID Vehículo -->
+  <ng-container matColumnDef="id_vehiculo">
+    <th mat-header-cell *matHeaderCellDef> Nro. Vehículo </th>
+    <td mat-cell *matCellDef="let element"> Movil-{{ element.id_vehiculo }} </td>
+  </ng-container>
+
+  <!-- Columna Kilometraje -->
+  <ng-container matColumnDef="kilometrajeUtilizado">
+    <th mat-header-cell *matHeaderCellDef> Km. Utilizado </th>
+    <td mat-cell *matCellDef="let element"> {{ element.kilometrajeUtilizado }} Km </td>
+  </ng-container>
+
+  <!-- Columna Hora Ingreso -->
+  <ng-container matColumnDef="hora_ingreso_vehiculo">
+    <th mat-header-cell *matHeaderCellDef> Hora Ingreso </th>
+    <td mat-cell *matCellDef="let element"> 
+      {{ element.hora_ingreso_vehiculo | date:'dd/MM/yyyy HH:mm' }} 
+    </td>
+  </ng-container>
+
+  <!-- Columna Hora Salida -->
+  <ng-container matColumnDef="hora_salida_vehiculo">
+    <th mat-header-cell *matHeaderCellDef> Hora Salida </th>
+    <td mat-cell *matCellDef="let element"> 
+      {{ element.hora_salida_vehiculo | date:'dd/MM/yyyy HH:mm' }} 
+    </td>
+  </ng-container>
+
+  <!-- Columna Horas Totales -->
+  <ng-container matColumnDef="horas_totales">
+    <th mat-header-cell *matHeaderCellDef> Tiempo de Uso </th>
+    <td mat-cell *matCellDef="let element"> {{ element.horas_totales }} hrs </td>
+  </ng-container>
+
+  <!-- Filas estructurales obligatorias -->
+  <tr mat-header-row *matHeaderRowDef="displayedColumnsB"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumnsB;"></tr>
+</table>
+
+<!-- Resumen inferior alineado -->
+<div style="margin-top: 15px; text-align: right; font-weight: bold; padding-right: 24px;">
+  Total Horas Operativas de Vehículos: {{ totalHorasVehiculos }} hrs
+</div>
+}
+</form>

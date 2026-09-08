@@ -1,0 +1,87 @@
+
+<form [formGroup]="form" class="flex-column" >
+  <h3>Registro de Emergencia</h3>
+
+  <!-- Nombre Completo -->
+ <mat-form-field appearance="outline" class="full-width" [formGroup]="form">
+  <mat-label>Nombre de la Persona</mat-label>
+  <!-- Agregamos (input) para escuchar el teclado -->
+  <input type="text" matInput formControlName="nombrePersona" (input)="filtrar($event)" placeholder="Ej. Juan Pérez" [matAutocomplete]="auto">
+  
+  <mat-autocomplete #auto="matAutocomplete" requireSelection [displayWith]="displayFn" (optionSelected)="verificarIngresoSalida($event)">
+    <mat-option *ngFor="let voluntario of voluntariosFiltrados" [value]="voluntario">
+      <strong>[{{ voluntario.id_voluntario }}]</strong> {{ voluntario.nombre }} {{ voluntario.apellido_paterno }}
+    </mat-option>
+  </mat-autocomplete>
+</mat-form-field>
+
+  <!-- Dirección y Celular -->
+  <div class="row">
+    
+    @if(marcadoInrgeso){
+      
+      <div class="col-6 col-md-6">
+        <mat-form-field appearance="outline" class="flex-1">
+        <mat-label>Hora de ingreso</mat-label>
+        <input matInput type="time" formControlName="horaIngreso" placeholder="8:00">
+        </mat-form-field>
+        </div>
+      <div class="col-6 col-md-6">
+        <button  matFab extended (click)="guardarIngreso()" [disabled]="!form.valid"> guardar</button>
+        </div>
+      }
+    @else{
+      <div class="col-6 col-md-6">
+        <mat-form-field appearance="outline" class="flex-1">
+      <mat-label>Hora de salida</mat-label>
+      <input matInput type="time" formControlName="horaSalida" placeholder="8:00">
+    </mat-form-field>
+    </div>
+    <div class="col-6 col-md-6">
+     <button (click)="finalizar()"> finalizar </button>
+     </div>
+    }
+
+    
+  </div>
+  <div>
+    <table mat-table [dataSource]="dataSource" class="mat-shadow-2 mat-elevation-z2">
+
+  <!-- Columna Nombre -->
+  <ng-container matColumnDef="nombre_voluntario">
+    <th mat-header-cell *matHeaderCellDef> Voluntario </th>
+    <td mat-cell *matCellDef="let element"> {{ element.nombre_voluntario }} </td>
+  </ng-container>
+
+  <!-- Columna Hora Ingreso -->
+  <ng-container matColumnDef="hora_ingreso_personal">
+    <th mat-header-cell *matHeaderCellDef> Hora Ingreso </th>
+    <td mat-cell *matCellDef="let element"> 
+      {{ element.hora_ingreso_personal | date:'dd/MM/yyyy HH:mm' }} 
+    </td>
+  </ng-container>
+
+  <!-- Columna Hora Salida -->
+  <ng-container matColumnDef="hora_salida_personal">
+    <th mat-header-cell *matHeaderCellDef> Hora Salida </th>
+    <td mat-cell *matCellDef="let element"> 
+      {{ element.hora_salida_personal | date:'dd/MM/yyyy HH:mm' }} 
+    </td>
+  </ng-container>
+
+  <!-- Columna Horas Totales -->
+  <ng-container matColumnDef="horas_totales">
+    <th mat-header-cell *matHeaderCellDef> Total Horas </th>
+    <td mat-cell *matCellDef="let element"> {{ element.horas_totales }} hrs </td>
+  </ng-container>
+
+  <!-- Configuración de las filas estructurales de Angular Material -->
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+  </div>
+  <div class="total-container">
+  <strong>Total Horas:</strong> {{ totalHorasGeneral }} hrs
+</div>
+ 
+</form>

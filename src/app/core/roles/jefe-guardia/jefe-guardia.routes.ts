@@ -27,6 +27,21 @@ export const jefeGuardia: Routes = [
       import('../jefe-guardia/emergencia/emergencia').then(m=>m.Emergencia)
     },
     
+    {
+      path: 'bitacora-emergencia',                                // ruta vacía
+    loadComponent: () =>
+      import('../jefe-guardia/bitacora-emergencia/bitacora-emergencia').then(m=>m.BitacoraEmergencia)
+    },
+    {
+      path: 'bitacora-personal',                                // ruta vacía
+    loadComponent: () =>
+      import('../jefe-guardia/bitacora-personal/bitacora-personal').then(m=>m.BitacoraPersonal)
+    },
+    {
+      path: 'bitacora-vehiculo',                                // ruta vacía
+    loadComponent: () =>
+      import('../jefe-guardia/bitacora-vehiculo/bitacora-vehiculo').then(m=>m.BitacoraVehiculo)
+    },
 
 
 ]

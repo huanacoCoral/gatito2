@@ -39,3 +39,27 @@
   background-color: #dc3545; /* Rojo bonito */
   box-shadow: 0 2px 4px rgba(220, 53, 69, 0.2);
 }
+
+/*------------------*/
+/* Estilo base para la forma de cápsula/óvalo */
+.badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 50px; /* Hace el efecto ovalado de tu imagen */
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* Si quieres que INACTIVO use el mismo rojo que BAJA: */
+.status-baja, .status-inactivo {
+    background-color: #d92538; /* Color rojo de tu botón BAJA */
+}
+
+/* [OPCIONAL] Si prefieres que INACTIVO sea gris o naranja para diferenciarse: */
+/*
+.status-inactivo {
+    background-color: #6c757d; 
+}
+*/
